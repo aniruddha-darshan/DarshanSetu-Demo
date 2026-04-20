@@ -4,10 +4,13 @@
   <title>Temple App</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- QR Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #f5f5f5;
+      font-family: -apple-system, sans-serif;
+      background: #f2f2f2;
       margin: 0;
       text-align: center;
     }
@@ -21,9 +24,7 @@
       padding: 20px;
     }
 
-    h2 {
-      color: #ff6b00;
-    }
+    h2 { color: #ff6b00; }
 
     button {
       width: 100%;
@@ -34,13 +35,6 @@
       background: #ff6b00;
       color: white;
       font-size: 16px;
-    }
-
-    input {
-      width: 90%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
     }
 
     .card {
@@ -58,40 +52,48 @@
 <body>
 
 <div class="app">
-
 <h2>🛕 Temple App</h2>
 
+<!-- LOGIN -->
 <div id="login" class="screen active">
   <h3>Login</h3>
   <input placeholder="Enter phone number" />
   <button onclick="go('home')">Send OTP</button>
 </div>
 
+<!-- HOME -->
 <div id="home" class="screen">
   <h3>Select Temple</h3>
+
   <div class="card">
-    <b>Siddhivinayak Temple</b><br/>
-    Mumbai
-    <button onclick="go('services')">Enter</button>
+    <b>Siddhivinayak Temple</b><br/>Mumbai
+    <button onclick="selectTemple('Siddhivinayak')">Enter</button>
   </div>
+
+  <div class="card">
+    <b>Tirupati Balaji</b><br/>Andhra Pradesh
+    <button onclick="selectTemple('Tirupati')">Enter</button>
+  </div>
+
+  <button onclick="go('history')">View Bookings</button>
 </div>
 
+<!-- SERVICES -->
 <div id="services" class="screen">
-  <h3>Services</h3>
+  <h3 id="templeName"></h3>
 
   <div class="card">
-    <b>Darshan</b><br/>
-    ₹100
-    <button onclick="go('booking')">Book</button>
+    <b>Darshan</b><br/>₹100
+    <button onclick="book('Darshan')">Book</button>
   </div>
 
   <div class="card">
-    <b>Special Pooja</b><br/>
-    ₹500
-    <button onclick="go('booking')">Book</button>
+    <b>Special Pooja</b><br/>₹500
+    <button onclick="book('Pooja')">Book</button>
   </div>
 </div>
 
+<!-- BOOKING -->
 <div id="booking" class="screen">
   <h3>Select Time Slot</h3>
   <div class="card">10:00 AM</div>
@@ -100,37 +102,96 @@
   <button onclick="go('payment')">Continue</button>
 </div>
 
+<!-- PAYMENT -->
 <div id="payment" class="screen">
   <h3>UPI Payment</h3>
-  <p>Pay using UPI</p>
-  <button onclick="go('ticket')">Pay ₹100</button>
+  <p>Processing...</p>
+  <button onclick="completePayment()">Pay</button>
 </div>
 
+<!-- TICKET -->
 <div id="ticket" class="screen">
   <h3>Your Ticket</h3>
-  <div class="card">
-    QR: BOOKING12345
-  </div>
+  <canvas id="qr"></canvas>
 
   <button onclick="go('queue')">View Queue</button>
 </div>
 
+<!-- QUEUE -->
 <div id="queue" class="screen">
-  <h3>Queue Status</h3>
-
+  <h3>Live Queue</h3>
   <div class="card">
-    Position: 12<br/>
-    Wait Time: 25 mins
+    Position: <span id="position">15</span><br/>
+    Wait Time: <span id="wait">30</span> mins
   </div>
+</div>
+
+<!-- HISTORY -->
+<div id="history" class="screen">
+  <h3>Booking History</h3>
+  <div id="historyList"></div>
+  <button onclick="go('home')">Back</button>
 </div>
 
 </div>
 
 <script>
+let selectedTemple = "";
+let currentService = "";
+
 function go(screen) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(screen).classList.add('active');
 }
+
+function selectTemple(name) {
+  selectedTemple = name;
+  document.getElementById("templeName").innerText = name;
+  go('services');
+}
+
+function book(service) {
+  currentService = service;
+  go('booking');
+}
+
+function completePayment() {
+  const bookingId = "BOOK" + Math.floor(Math.random()*10000);
+
+  // Save history
+  let history = JSON.parse(localStorage.getItem("history") || "[]");
+  history.push({ temple: selectedTemple, service: currentService, id: bookingId });
+  localStorage.setItem("history", JSON.stringify(history));
+
+  // Generate QR
+  QRCode.toCanvas(document.getElementById('qr'), bookingId);
+
+  go('ticket');
+}
+
+function loadHistory() {
+  let history = JSON.parse(localStorage.getItem("history") || "[]");
+  let html = "";
+  history.forEach(h => {
+    html += `<div class="card">${h.temple} - ${h.service}<br>ID: ${h.id}</div>`;
+  });
+  document.getElementById("historyList").innerHTML = html || "No bookings yet";
+}
+
+// Live queue simulation
+setInterval(() => {
+  let pos = document.getElementById("position");
+  let wait = document.getElementById("wait");
+
+  if (pos && wait) {
+    let p = Math.max(1, parseInt(pos.innerText) - 1);
+    pos.innerText = p;
+    wait.innerText = p * 2;
+  }
+}, 3000);
+
+// Load history when opening
+document.getElementById("history").addEventListener("click", loadHistory);
 </script>
 
 </body>
