@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Temple App Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+    .screen { display: none; }
+    .active { display: block; }
+  </style>
+</head>
+
+<body>
+
+<h1>🛕 Temple App Demo</h1>
+
+<div id="login" class="screen active">
+  <h2>Login</h2>
+  <input placeholder="Enter phone" />
+  <br><br>
+  <button onclick="go('home')">Send OTP</button>
+</div>
+
+<div id="home" class="screen">
+  <h2>Select Temple</h2>
+  <button onclick="go('services')">Siddhivinayak Temple</button>
+</div>
+
+<div id="services" class="screen">
+  <h2>Services</h2>
+  <button onclick="go('booking')">Darshan ₹100</button>
+  <button onclick="go('booking')">Pooja ₹500</button>
+</div>
+
+<div id="booking" class="screen">
+  <h2>Select Slot</h2>
+  <p>10:00 AM</p>
+  <button onclick="go('payment')">Proceed</button>
+</div>
+
+<div id="payment" class="screen">
+  <h2>UPI Payment</h2>
+  <button onclick="go('ticket')">Pay ₹100</button>
+</div>
+
+<div id="ticket" class="screen">
+  <h2>Your Ticket</h2>
+  <p>QR: BOOKING123</p>
+  <button onclick="go('queue')">View Queue</button>
+</div>
+
+<div id="queue" class="screen">
+  <h2>Queue Status</h2>
+  <p>Position: 12</p>
+  <p>Wait Time: 25 mins</p>
+</div>
+
+<script>
+function go(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screen).classList.add('active');
+}
+</script>
+
+</body>
+</html>
