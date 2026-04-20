@@ -1,11 +1,55 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Temple App Demo</title>
+  <title>Temple App</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <style>
-    body { font-family: Arial; text-align: center; padding: 20px; }
-    button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      text-align: center;
+    }
+
+    .app {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      min-height: 100vh;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #ff6b00;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: #ff6b00;
+      color: white;
+      font-size: 16px;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .card {
+      background: #fafafa;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+
     .screen { display: none; }
     .active { display: block; }
   </style>
@@ -13,47 +57,73 @@
 
 <body>
 
-<h1>🛕 Temple App Demo</h1>
+<div class="app">
+
+<h2>🛕 Temple App</h2>
 
 <div id="login" class="screen active">
-  <h2>Login</h2>
-  <input placeholder="Enter phone" />
-  <br><br>
+  <h3>Login</h3>
+  <input placeholder="Enter phone number" />
   <button onclick="go('home')">Send OTP</button>
 </div>
 
 <div id="home" class="screen">
-  <h2>Select Temple</h2>
-  <button onclick="go('services')">Siddhivinayak Temple</button>
+  <h3>Select Temple</h3>
+  <div class="card">
+    <b>Siddhivinayak Temple</b><br/>
+    Mumbai
+    <button onclick="go('services')">Enter</button>
+  </div>
 </div>
 
 <div id="services" class="screen">
-  <h2>Services</h2>
-  <button onclick="go('booking')">Darshan ₹100</button>
-  <button onclick="go('booking')">Pooja ₹500</button>
+  <h3>Services</h3>
+
+  <div class="card">
+    <b>Darshan</b><br/>
+    ₹100
+    <button onclick="go('booking')">Book</button>
+  </div>
+
+  <div class="card">
+    <b>Special Pooja</b><br/>
+    ₹500
+    <button onclick="go('booking')">Book</button>
+  </div>
 </div>
 
 <div id="booking" class="screen">
-  <h2>Select Slot</h2>
-  <p>10:00 AM</p>
-  <button onclick="go('payment')">Proceed</button>
+  <h3>Select Time Slot</h3>
+  <div class="card">10:00 AM</div>
+  <div class="card">11:00 AM</div>
+
+  <button onclick="go('payment')">Continue</button>
 </div>
 
 <div id="payment" class="screen">
-  <h2>UPI Payment</h2>
+  <h3>UPI Payment</h3>
+  <p>Pay using UPI</p>
   <button onclick="go('ticket')">Pay ₹100</button>
 </div>
 
 <div id="ticket" class="screen">
-  <h2>Your Ticket</h2>
-  <p>QR: BOOKING123</p>
+  <h3>Your Ticket</h3>
+  <div class="card">
+    QR: BOOKING12345
+  </div>
+
   <button onclick="go('queue')">View Queue</button>
 </div>
 
 <div id="queue" class="screen">
-  <h2>Queue Status</h2>
-  <p>Position: 12</p>
-  <p>Wait Time: 25 mins</p>
+  <h3>Queue Status</h3>
+
+  <div class="card">
+    Position: 12<br/>
+    Wait Time: 25 mins
+  </div>
+</div>
+
 </div>
 
 <script>
